@@ -1,6 +1,8 @@
 *
 !Dockerfile
+!Dockerfile.railway
 !requirements.txt
+!railway_entrypoint.py
 !app/
 !app/**
 app/**/__pycache__/
