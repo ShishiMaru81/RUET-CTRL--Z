@@ -129,12 +129,17 @@ def _current_event(phrase):
     current = r"(?:this|current|present|the current|the present) (?:one|event|transfer|withdrawal|cash[ -]?out|transaction|payment|charge|attempt|card payment)"
     if _has(
         phrase,
-        rf"\b(?:exclud(?:e|es|ed|ing)|without (?:counting|including)|not (?:counting|including)|except|leaving out)\s+{current}\b|\b{current} (?:does not|doesn't|is not|isn't) (?:count|included)\b|\b(?:only (?:earlier|previous)|(?:earlier|previous) (?:events|payments|transfers) only)\b",
+        rf"\b(?:exclud(?:e|es|ed|ing)|without (?:counting|including)|not (?:counting|including)|except|leaving out)\s+{current}\b"
+        rf"|\b{current} (?:does not|doesn't|is not|isn't) (?:count(?:ed)?|included)\b"
+        rf"|\b{current} (?:is )?(?:also )?excluded\b"
+        r"|\b(?:only (?:earlier|previous)|(?:earlier|previous) (?:events|payments|transfers) only)\b",
     ):
         return False
     if _has(
         phrase,
-        rf"\b(?:includ(?:e|es|ed|ing)|count(?:s|ed|ing)?|with|plus)\s+{current}\b|\b{current} (?:also |too )?counts?\b",
+        rf"\b(?:includ(?:e|es|ed|ing)|count(?:s|ed|ing)?|with|plus)\s+{current}\b"
+        rf"|\b{current} (?:also |too )?counts?\b"
+        rf"|\b{current} (?:is )?(?:also )?(?:counted|included)\b",
     ):
         return True
     return None

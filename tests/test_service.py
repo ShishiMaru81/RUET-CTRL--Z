@@ -154,6 +154,20 @@ async def test_money_event_types_update_the_same_account_with_integer_arithmetic
         assert decline["reason_codes"] == ["INSUFFICIENT_FUNDS"] and decline["balance_after"] == 0
 
 
+async def test_current_payment_inclusion_can_decline_the_first_transfer(tmp_path):
+    text = (
+        "If the sum of the amounts of transfers, MFS cash-outs, card payments or bill payments "
+        "from the same account in the 30 minutes before this event (the current payment is included) "
+        "is at least 20 Taka, decline it as mule activity, and keep checking the rest."
+    )
+    async with api(tmp_path / "events.db") as client:
+        assert await send(client, start(rules=ruleset(text))) == ACK
+        result = await send(client, transfer(2, 20))
+        assert result["decision"] == "DECLINE"
+        assert result["facts"] == {"f.out_sum_30m_inc": 20}
+        assert result["balance_after"] == 100
+
+
 async def test_large_integer_carry_survives_commit_and_duplicate(tmp_path):
     opening = 10**4300 - 1
     async with api(tmp_path / "events.db") as client:

@@ -79,6 +79,24 @@ def test_paraphrases_preserve_the_named_value(phrase, expected):
     assert compile_condition(phrase) == expected
 
 
+@pytest.mark.parametrize("qualifier", ["this payment is included", "the current payment is also counted"])
+def test_passive_inclusion_uses_the_inclusive_window(qualifier):
+    condition = compile_condition(
+        "the sum of transfers, MFS cash-outs, card payments or bill payments from the same account "
+        f"in the 30 minutes before this event ({qualifier}) is at least 20 Taka"
+    )
+    assert condition == {"fact": "f.out_sum_30m_inc", "op": "gte", "value": 20}
+
+
+@pytest.mark.parametrize("qualifier", ["this payment is excluded", "the current payment is not counted"])
+def test_passive_exclusion_leaves_an_unpublished_window_missing(qualifier):
+    condition = compile_condition(
+        "the largest amount of earlier card payments on this card in the 120 minutes before this event "
+        f"({qualifier}) is at least 20 Taka"
+    )
+    assert condition["fact"].startswith("unknown.")
+
+
 def test_explicit_either_group_ends_before_outside_conjunction():
     assert compile_condition(
         'either the merchant sells "GROCERY" or the amount is at least 100, and the memo is missing or null',
