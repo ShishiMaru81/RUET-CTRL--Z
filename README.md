@@ -63,7 +63,7 @@ An acknowledged receipt can be replayed after a restart. An interrupted transact
 
 ## Packaging and deployment
 
-Railway uses `railway.json` and `Dockerfile.railway` to serve public HTTPS with one Uvicorn worker and a persistent SQLite volume mounted at `/data`. The startup script assigns the mount to the `nightwatch` user and drops privileges before launching the API. `Dockerfile` and `fly.toml` provide the Fly.io configuration. See the [deployment runbook](docs/DEPLOYMENT_PLAN.md) and the [video walkthrough script](docs/EXPLANATION_VIDEO.md).
+Railway builds `Dockerfile.railway` and provides public HTTPS. The API uses one Uvicorn worker and a persistent SQLite volume mounted at `/data`. The startup script assigns the mount to the `nightwatch` user and drops privileges before launching the API. `Dockerfile` and `fly.toml` provide the Fly.io configuration. See the [deployment runbook](docs/DEPLOYMENT_PLAN.md) and the [video walkthrough script](docs/EXPLANATION_VIDEO.md).
 
 ## Credits
 

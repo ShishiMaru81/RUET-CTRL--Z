@@ -9,7 +9,7 @@ One service replica and one volume give transactional recovery on the same volum
 
 ## Railway Free
 
-Create a Railway service on the Free plan and attach one volume at `/data`. Set `PORT=8080` and `NIGHTWATCH_DB_PATH=/data/nightwatch.db`. From the release checkout, link the CLI to the service and run `railway up`. Generate the included HTTPS domain targeting port 8080. `railway.json` selects `Dockerfile.railway` and the `/health` deployment check. The startup script prepares the volume and runs Uvicorn as UID 10001.
+Create a Railway service on the Free plan and attach one volume at `/data`. Set `PORT=8080`, `NIGHTWATCH_DB_PATH=/data/nightwatch.db`, and `RAILWAY_DOCKERFILE_PATH=Dockerfile.railway`. In the service's Deploy settings, set Healthcheck Path to `/health`. From the release checkout, link the CLI to the service and run `railway up`. Generate the included HTTPS domain targeting port 8080. The startup script prepares the volume and runs Uvicorn as UID 10001.
 
 Run the replay and restart checks before the cutoff. For the idle-wake check, leave the API unqueried until Railway shows the deployment sleeping, then time the first `POST /decide`. Railway Free services can return an initial 502 when waking. The monthly allowance caps resource usage. [Railway Free plan](https://docs.railway.com/pricing/free-plan) and [Serverless behavior](https://docs.railway.com/deployments/serverless).
 
