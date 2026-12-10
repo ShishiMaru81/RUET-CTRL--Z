@@ -1,23 +1,25 @@
 # Night Watch implementation plan
 
-**Goal:** Deliver an HTTP service that replays independent simulated banking nights and returns the grader's synchronous decisions.
+**Goal** — Deliver an HTTP service that replays independent simulated banking nights and returns the grader's synchronous decisions.
 
-**Architecture:** A single FastAPI worker coordinates one ordered stream per session. SQLite is the source of truth for decisions, balances, event history, ruleset versions and recovery. The compiler and the feature registry can be built and tested independently of the HTTP transport.
+**Architecture** — A single FastAPI worker coordinates one ordered stream per session. SQLite is the source of truth for decisions, balances, event history, ruleset versions and recovery. The compiler and the feature registry can be built and tested independently of the HTTP transport.
 
-**Stack:** Python 3.12, FastAPI, Uvicorn, asyncio, aiosqlite, SQLite, pytest, HTTPX, Hypothesis, Docker and Fly.io.
+**Stack** — Python 3.12, FastAPI, Uvicorn, asyncio, aiosqlite, SQLite, pytest, HTTPX, Hypothesis, Docker and Fly.io.
 
-**Specification:** Night Watch Problem Statement §§4–14, Night Watch Rule Language §§1–2, the Night 0 fixture, and Byte City Rulebook §§3.1 and 4.1. See [assumptions](ASSUMPTIONS.md) for gaps and the [matrix](REQUIREMENTS_MATRIX.md) for ownership.
+**Specification** — Night Watch Problem Statement §§4–14, Night Watch Rule Language §§1–2, the Night 0 fixture, and Byte City Rulebook §§3.1 and 4.1. See [assumptions](ASSUMPTIONS.md) for gaps and the [matrix](REQUIREMENTS_MATRIX.md) for ownership.
 
 Source review began at about 7:17 p.m. Dhaka time on December 10, 2026, with roughly 2 hours 43 minutes left in the build window. The release cutoff is 10:00 p.m. Build, local replay and deployment verification have priority over additional compiler integrations.
 
 ## Work sequence
 
-1. [ ] Add HTTP contract tests and event validation. Keep validation and JSON parsing separate from event handling.
-2. [ ] Implement and test the typed compiler and evaluator, including both official phrasings and novel paraphrases.
-3. [ ] Implement and test the feature registry against an independent history oracle. Use indexed SQLite access in the service.
-4. [ ] Implement the transactional ledger, sequencing, response replay and health readiness. Integrate and replay Night 0 in delivery waves.
-5. [ ] Run independent ledger, error, restart, boundary, burst, and property tests. Record actual timings, discrepancy counts, and limitations.
-6. [ ] Prepare the Docker image definition, single-volume Fly configuration, release instructions and demonstration script. Verify public HTTPS and persistence if a Fly organization and repository are available.
+1. [x] Add HTTP contract tests and event validation. Keep validation and JSON parsing separate from event handling.
+2. [x] Implement and test the typed compiler and evaluator, including both official phrasings and novel paraphrases.
+3. [x] Implement and test the feature registry against an independent history oracle. Use indexed SQLite access in the service.
+4. [x] Implement the transactional ledger, sequencing, response replay and health readiness. Integrate and replay Night 0 in delivery waves.
+5. [x] Run independent ledger, error, restart, boundary, burst, and property tests. Record actual timings, discrepancy counts, and limitations.
+6. [x] Prepare the Docker image definition, single-volume Fly configuration, release instructions, local commits, and demonstration script.
+
+The delivery scope is local Git and Fly deployment files. See the [verification report](VERIFICATION.md) for the public deployment gates.
 
 ## Shared interfaces
 
